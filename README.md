@@ -62,3 +62,5 @@ Le [TP3 V1.1 — interface Streamlit](docs/tp3-manuel-v11.md) ajoute les onglets
 Le [TP4 V1.1 — paquet installable](docs/tp4-manuel-v11.md) fournit `sentiment_app.predict`, la commande `sentiment`, un modèle embarqué et un vérificateur qui installe la roue hors du dépôt dans un environnement neuf. Voir [l'installation du paquet](README-PAQUET.md) et [le journal des versions](CHANGELOG.md).
 
 La [release v1.0.0](https://github.com/Mohamed-Kabil/TP_IADEV/releases/tag/v1.0.0) contient les deux distributions et le rapport **CONFORME**. Les six tests du paquet installé passent sous Windows et en CI Linux.
+
+Le [TP6 : conteneurisation et Docker Compose](docs/RAPPORT_TP6.md) fournit l'image de l'API et celle de l'interface. Copier `.env.example` vers `.env`, renseigner les clés, puis `docker compose up -d --build --wait`. Réception : `python scripts/smoke_test.py`.

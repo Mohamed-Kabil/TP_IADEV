@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -12,7 +13,9 @@ from api.schemas import ErreurV1, HealthResponse, ModeleResponse, PredictRequest
 from api.securite import exiger
 
 logger = logging.getLogger("sentiment_api")
-METRIQUES = Path(__file__).resolve().parents[1] / "models/metrics.json"
+METRIQUES = Path(
+    os.getenv("METRICS_PATH") or Path(__file__).resolve().parents[1] / "models/metrics.json"
+)
 ERREURS: dict[int | str, dict[str, Any]] = {
     code: {"model": ErreurV1} for code in (401, 403, 422, 500, 503)
 }

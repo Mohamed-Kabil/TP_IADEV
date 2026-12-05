@@ -1,0 +1,7 @@
+# Dépendances d'exécution de l'interface (image Docker).
+numpy==1.26.4
+pandas==2.2.*
+pyarrow==17.0.0
+streamlit==1.39.*
+httpx==0.27.*
+python-dotenv==1.0.*
