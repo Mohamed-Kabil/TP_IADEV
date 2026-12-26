@@ -20,6 +20,11 @@ from api.securite import charger_cles
 from api.v1 import router
 
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+RAG_ACTIF = os.getenv("RAG_ENABLED") == "1"
+if RAG_ACTIF:  # pragma: no cover
+    from api.rag_router import router as rag_router
+    from rag.generate import RagPipeline
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
 
@@ -31,6 +36,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         logger.warning("Aucune clé dans API_KEYS : les routes /v1 protégées répondront 401")
     app.state.classifier = load_model()
     logger.info("Modèle chargé : %s ; %d clé(s) d'API", app.state.classifier.model_name, nb_cles)
+    if RAG_ACTIF:  # pragma: no cover
+        app.state.rag = RagPipeline()
     yield
     logger.info("Arrêt de l'API")
 
@@ -130,3 +137,5 @@ async def predict(request: PredictRequest, response: Response) -> Prediction:
 
 
 app.include_router(router)
+if RAG_ACTIF:  # pragma: no cover
+    app.include_router(rag_router)

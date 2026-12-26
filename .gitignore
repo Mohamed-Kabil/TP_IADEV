@@ -36,3 +36,10 @@ Thumbs.db
 htmlcov/
 src/sentiment_app/modele/*.joblib
 docs/livrable-tp4.txt
+
+# TP7
+!data/corpus/
+!data/corpus/*.md
+!data/eval/
+!data/eval/*.jsonl
+data/chroma/

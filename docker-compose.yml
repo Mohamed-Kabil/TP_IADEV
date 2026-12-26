@@ -8,6 +8,7 @@ services:
     image: sentiment-api:tp6
     env_file: .env
     environment:
+      RAG_ENABLED: "0"
       MODEL_PATH: /models/sentiment.joblib
       METRICS_PATH: /models/metrics.json
     ports:

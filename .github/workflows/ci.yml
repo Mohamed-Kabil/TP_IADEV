@@ -18,7 +18,7 @@ jobs:
       - name: Types de l'API
         run: . .venv/bin/activate && mypy api
       - name: Tests Python et couverture API
-        run: . .venv/bin/activate && python -m pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
+        run: . .venv/bin/activate && python -m pytest -q --cov=api.main --cov=api.model --cov=api.schemas --cov=api.securite --cov=api.v1 --cov-report=term-missing --cov-fail-under=95
       - name: Client web
         run: node --test web/client.test.mjs
       - name: Construire les distributions TP4

@@ -47,7 +47,8 @@ def test_page_et_parcours_csv(page, monkeypatch):
         "Avis positif": 3, "Avis négatif": 2,
         "Je ne sais pas : à faire vérifier par un humain": 1,
     }
-    assert len(page.get("arrow_vega_lite_chart")) == 2
+    graphiques = [*page.get("arrow_vega_lite_chart"), *page.get("vega_lite_chart")]
+    assert len(graphiques) == 2
     assert len(page.get("download_button")) == 1
     export = pd.read_csv(BytesIO(exporter_csv(tableau)))
     assert len(export) == 6 and list(export.columns) == list(tableau.columns)
